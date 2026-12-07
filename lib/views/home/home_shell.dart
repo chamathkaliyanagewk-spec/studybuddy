@@ -1,27 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../viewmodels/auth_view_model.dart';
+import '../decks/deck_list_screen.dart';
 
-/// Temporary signed-in screen. The real home screen is built in later commits.
+/// The signed-in screen. Navigation tabs are added in a later commit.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthViewModel>();
-    return Scaffold(
-      appBar: AppBar(title: const Text('StudyBuddy')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Signed in as ${auth.email}'),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: auth.signOut, child: const Text('Log out')),
-          ],
-        ),
-      ),
-    );
+    return const DeckListScreen();
   }
 }
