@@ -7,6 +7,7 @@ import '../../viewmodels/card_view_model.dart';
 import '../../viewmodels/deck_view_model.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/offline_banner.dart';
 import '../../widgets/snack_messages.dart';
 import '../../widgets/status_chip.dart';
 import '../../widgets/sync_chip.dart';
@@ -191,6 +192,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                 ),
               ),
             Expanded(child: _buildCards(context, allCards, cards)),
+            const OfflineBanner(),
           ],
         ),
       ),
