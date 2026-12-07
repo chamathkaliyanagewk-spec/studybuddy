@@ -11,6 +11,7 @@ import '../../widgets/snack_messages.dart';
 import '../../widgets/status_chip.dart';
 import '../../widgets/sync_chip.dart';
 import '../cards/card_form_screen.dart';
+import '../study/study_screen.dart';
 import 'deck_form_screen.dart';
 
 /// Shows one deck and its cards. Cards can be searched, added, edited and deleted.
@@ -156,7 +157,24 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text('$known of ${allCards.length} cards known'),
-                  // STUDY_BUTTON
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: allCards.isEmpty
+                          ? null
+                          : () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => StudyScreen(
+                                    deckId: deck.id,
+                                    deckTitle: deck.title,
+                                  ),
+                                ),
+                              ),
+                      icon: const Icon(Icons.school_outlined),
+                      label: const Text('Study this deck'),
+                    ),
+                  ),
                 ],
               ),
             ),
