@@ -8,6 +8,7 @@ import '../../widgets/confirm_dialog.dart';
 import '../../widgets/deck_tile.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/snack_messages.dart';
+import 'deck_detail_screen.dart';
 import 'deck_form_screen.dart';
 
 /// Home tab: all decks, with search, create, edit and delete.
@@ -17,6 +18,14 @@ class DeckListScreen extends StatelessWidget {
   void _openForm(BuildContext context, {Deck? deck}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => DeckFormScreen(deck: deck)),
+    );
+  }
+
+  void _openDeck(BuildContext context, Deck deck) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DeckDetailScreen(deckId: deck.id),
+      ),
     );
   }
 
@@ -106,8 +115,7 @@ class DeckListScreen extends StatelessWidget {
           deck: deck,
           totalCards: cardsVm.countFor(deck.id),
           knownCards: cardsVm.knownFor(deck.id),
-          // Opening a deck shows its cards (added in the next commit).
-          onTap: () => _openForm(context, deck: deck),
+          onTap: () => _openDeck(context, deck),
           onEdit: () => _openForm(context, deck: deck),
           onDelete: () => _deleteDeck(context, deck),
         );
