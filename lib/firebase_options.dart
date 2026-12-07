@@ -20,9 +20,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'REPLACE_ME',
-    appId: 'REPLACE_ME',
-    messagingSenderId: 'REPLACE_ME',
-    projectId: 'REPLACE_ME',
+    apiKey: 'AIzaSyC8ezSR8KznWdvb0iSiSSc_7CegAPTIEw4',
+    appId: '1:701496650679:android:813696a7ceca85120e1632',
+    messagingSenderId: '701496650679',
+    projectId: 'studybuddy-781f6',
+    storageBucket: 'studybuddy-781f6.firebasestorage.app',
   );
 }
