@@ -38,3 +38,5 @@ android/key.properties
 # Symbolication / obfuscation
 app.*.symbols
 app.*.map.json
+# Widget Preview related
+.widget_preview/
