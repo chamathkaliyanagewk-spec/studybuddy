@@ -12,6 +12,7 @@ import '../../widgets/snack_messages.dart';
 import '../../widgets/status_chip.dart';
 import '../../widgets/sync_chip.dart';
 import '../cards/card_form_screen.dart';
+import '../study/quiz_screen.dart';
 import '../study/study_screen.dart';
 import 'deck_form_screen.dart';
 
@@ -61,7 +62,10 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     final vm = context.read<CardViewModel>();
     final ok = await vm.resetDeckProgress(deck.id);
     if (!context.mounted) return;
-    showMessage(context, ok ? 'Progress reset' : (vm.error ?? 'Could not reset progress.'));
+    showMessage(
+      context,
+      ok ? 'Progress reset' : (vm.error ?? 'Could not reset progress.'),
+    );
   }
 
   Future<void> _deleteDeck(BuildContext context, Deck deck) async {
@@ -80,7 +84,9 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     final ok = await vm.deleteDeck(deck.id);
     messenger.showSnackBar(
       SnackBar(
-        content: Text(ok ? 'Deck deleted' : (vm.error ?? 'Could not delete the deck.')),
+        content: Text(
+          ok ? 'Deck deleted' : (vm.error ?? 'Could not delete the deck.'),
+        ),
       ),
     );
   }
@@ -96,7 +102,10 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     final vm = context.read<CardViewModel>();
     final ok = await vm.deleteCard(card.id);
     if (!context.mounted) return;
-    showMessage(context, ok ? 'Card deleted' : (vm.error ?? 'Could not delete the card.'));
+    showMessage(
+      context,
+      ok ? 'Card deleted' : (vm.error ?? 'Could not delete the card.'),
+    );
   }
 
   @override
@@ -159,22 +168,42 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                   const SizedBox(height: 6),
                   Text('$known of ${allCards.length} cards known'),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.icon(
-                      onPressed: allCards.isEmpty
-                          ? null
-                          : () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => StudyScreen(
-                                    deckId: deck.id,
-                                    deckTitle: deck.title,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: allCards.isEmpty
+                              ? null
+                              : () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => StudyScreen(
+                                        deckId: deck.id,
+                                        deckTitle: deck.title,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                      icon: const Icon(Icons.school_outlined),
-                      label: const Text('Study this deck'),
-                    ),
+                          icon: const Icon(Icons.school_outlined),
+                          label: const Text('Study'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: allCards.length < 2
+                              ? null
+                              : () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => QuizScreen(
+                                        deckId: deck.id,
+                                        deckTitle: deck.title,
+                                      ),
+                                    ),
+                                  ),
+                          icon: const Icon(Icons.quiz_outlined),
+                          label: const Text('Quiz'),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -228,10 +257,18 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(
             onTap: () => _openCardForm(context, card: card),
-            title: Text(card.question, maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(
+              card.question,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text(card.answer, maxLines: 2, overflow: TextOverflow.ellipsis),
+              child: Text(
+                card.answer,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             isThreeLine: true,
             trailing: Row(
