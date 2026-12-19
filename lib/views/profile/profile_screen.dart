@@ -1,49 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../viewmodels/auth_view_model.dart';
 import '../../viewmodels/card_view_model.dart';
 import '../../viewmodels/connectivity_view_model.dart';
 import '../../viewmodels/deck_view_model.dart';
-import '../../widgets/confirm_dialog.dart';
-import '../../widgets/snack_messages.dart';
 
-/// Profile tab: account details, connection and sync status, log out.
+/// Profile tab: connection status, sync status and a summary of the library.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _signOut(BuildContext context) async {
-    final confirmed = await confirmDialog(
-      context,
-      title: 'Log out?',
-      message: 'Changes that have not synced yet stay on this phone and '
-          'will sync the next time you log in with internet.',
-      confirmLabel: 'Log out',
-    );
-    if (!confirmed || !context.mounted) return;
-    await context.read<AuthViewModel>().signOut();
-  }
-
-  Future<void> _sendReset(BuildContext context) async {
-    final vm = context.read<AuthViewModel>();
-    final ok = await vm.sendPasswordReset(vm.email);
-    if (!context.mounted) return;
-    showMessage(
-      context,
-      ok ? 'Password reset email sent.' : (vm.error ?? 'Could not send email.'),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthViewModel>();
     final online = context.watch<ConnectivityViewModel>().online;
-    final pending = context.watch<DeckViewModel>().pendingCount +
-        context.watch<CardViewModel>().pendingCount;
+    final decksVm = context.watch<DeckViewModel>();
+    final cardsVm = context.watch<CardViewModel>();
+    final pending = decksVm.pendingCount + cardsVm.pendingCount;
     final scheme = Theme.of(context).colorScheme;
-    final initial = auth.displayName.isEmpty
-        ? '?'
-        : auth.displayName.substring(0, 1).toUpperCase();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -54,22 +26,25 @@ class ProfileScreen extends StatelessWidget {
             child: CircleAvatar(
               radius: 40,
               backgroundColor: scheme.primaryContainer,
-              child: Text(
-                initial,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(color: scheme.onPrimaryContainer),
+              child: Icon(
+                Icons.person,
+                size: 40,
+                color: scheme.onPrimaryContainer,
               ),
             ),
           ),
           const SizedBox(height: 12),
           Text(
-            auth.displayName,
+            'Guest student',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          Text(auth.email, textAlign: TextAlign.center),
+          const SizedBox(height: 4),
+          const Text(
+            'No sign-up needed. Your decks are saved on this phone '
+            'and synced to the cloud.',
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 24),
           Card(
             child: Column(
@@ -91,20 +66,17 @@ class ProfileScreen extends StatelessWidget {
                         : '$pending change${pending == 1 ? '' : 's'} waiting to sync',
                   ),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.style_outlined),
+                  title: const Text('Your library'),
+                  subtitle: Text(
+                    '${decksVm.allDecks.length} decks, '
+                    '${cardsVm.allCards.length} cards',
+                  ),
+                ),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () => _sendReset(context),
-            icon: const Icon(Icons.lock_reset),
-            label: const Text('Send password reset email'),
-          ),
-          const SizedBox(height: 8),
-          FilledButton.icon(
-            onPressed: () => _signOut(context),
-            icon: const Icon(Icons.logout),
-            label: const Text('Log out'),
           ),
         ],
       ),
